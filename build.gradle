@@ -1,0 +1,43 @@
+plugins {
+	id 'java'
+	id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+description = 'Image Classification with Apache Camel and DJL'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+application {
+	mainClass = 'com.example.imageclassifier.MainApp'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Apache Camel
+	implementation 'org.apache.camel:camel-core:4.4.0'
+	implementation 'org.apache.camel:camel-main:4.4.0'
+	implementation 'org.apache.camel:camel-file:4.4.0'
+	implementation 'org.apache.camel:camel-djl:4.4.0'
+	
+	// DJL (Deep Java Library) for image classification
+	implementation platform('ai.djl:bom:0.28.0')
+	implementation 'ai.djl:api'
+	
+	// MXNet engine for image classification (used by Camel DJL component)
+	implementation 'ai.djl.mxnet:mxnet-engine'
+	implementation 'ai.djl.mxnet:mxnet-model-zoo'
+	// Use CPU-only MXNet runtime for Windows
+	runtimeOnly 'ai.djl.mxnet:mxnet-native-mkl:1.9.1:win-x86_64'
+	
+	// Logging
+	implementation 'org.slf4j:slf4j-simple:2.0.9'
+}

@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Eclipse
+.project
+.settings/
+.classpath
+bin/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Application Data
+data/input/*
+data/output/*
+data/classified/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+!data/classified/.gitkeep
+
+# DJL Model Cache
+.djl.ai/
+
+# Logs
+*.log
